@@ -515,5 +515,21 @@ textarea { min-height: 112px; }
 .scroll-hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:-8px}
 @media(max-width:1024px){.scroll-hint{display:block}}
 
+/* ---------- PRODUCTS: ряд до краёв экрана ---------- */
+.products-grid{
+  /* растягиваем скролл-область на всю ширину вьюпорта */
+  margin-left: calc(-1 * max(20px, (100vw - 1180px) / 2));
+  margin-right: calc(-1 * max(20px, (100vw - 1180px) / 2));
+  /* первая карточка стартует ровно под заголовком секции */
+  padding-left: max(20px, (100vw - 1180px) / 2);
+  padding-right: 0;
+}
+/* отступ справа от последней карточки (в скролл-контейнерах padding-right игнорируется) */
+.products-grid::after{
+  content:"";
+  flex:0 0 max(20px, (100vw - 1180px) / 2);
+}
+/* страховка от лишней горизонтальной полосы прокрутки из-за 100vw */
+body{overflow-x:clip}
 
 
