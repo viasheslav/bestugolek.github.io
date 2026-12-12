@@ -519,16 +519,16 @@ textarea { min-height: 112px; }
   display:flex;
   flex-wrap:nowrap;
   align-items:stretch;
-  gap:20px;
+  gap:16px;
   overflow-x:auto;
   overflow-y:hidden;
   scroll-snap-type:x proximity;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-x:contain;
-  padding:20px 2px 20px;
+  padding:10px 2px 20px;
   scrollbar-width:thin;
   scrollbar-color:var(--green) rgba(0,0,0,.06);
-  max-width:16600px;
+  max-width:1600px;
   margin:0 auto;
 }
 .products-grid::-webkit-scrollbar{height:8px}
@@ -536,21 +536,21 @@ textarea { min-height: 112px; }
 .products-grid::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
 
 .products-grid .pcard{
-  flex:0 0 calc((100% - 80px) / 5);  /* 5 карточек минус 4 gap по 20px */
-  min-width:240px;
-  max-width:280px;
+  flex:0 0 calc((100% - 64px) / 5);  /* 5 карточек минус 4 gap по 16px */
+  min-width:260px;
+  max-width:320px;
   scroll-snap-align:start;
 }
 
-@media(max-width:1000px){
+@media(max-width:1400px){
   .products-grid .pcard{
-    flex:0 0 calc((100% - 60px) / 4);  /* 4 карточки на планшете */
+    flex:0 0 calc((100% - 48px) / 4);  /* 4 карточки */
   }
 }
 
-@media(max-width:100px){
+@media(max-width:1100px){
   .products-grid .pcard{
-    flex:0 0 calc((100% - 40px) / 3);  /* 3 карточки */
+    flex:0 0 calc((100% - 32px) / 3);  /* 3 карточки */
   }
 }
 
