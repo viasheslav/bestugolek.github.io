@@ -530,7 +530,7 @@ textarea { min-height: 112px; }
   scrollbar-width:thin;
   scrollbar-color:var(--green) rgba(0,0,0,.06);
   /* ограничиваем ширину */
-  max-width:1000px;
+  max-width:1200px;
   margin:0 auto;
 }
 .products-grid::-webkit-scrollbar{height:8px}
