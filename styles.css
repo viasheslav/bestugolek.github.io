@@ -542,7 +542,7 @@ textarea { min-height: 112px; }
   scroll-snap-align:start;
 }
 
-@media(max-width:1200px){
+@media(max-width:1400px){
   .products-grid .pcard{
     flex:0 0 calc((100% - 60px) / 4);  /* 4 карточки на планшете */
   }
