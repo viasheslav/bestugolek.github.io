@@ -525,7 +525,7 @@ textarea { min-height: 112px; }
   scroll-snap-type:x proximity;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-x:contain;
-  padding:10px 2px 20px;
+  padding:20px 2px 20px;
   scrollbar-width:thin;
   scrollbar-color:var(--green) rgba(0,0,0,.06);
   max-width:16600px;
@@ -548,7 +548,7 @@ textarea { min-height: 112px; }
   }
 }
 
-@media(max-width:900px){
+@media(max-width:100px){
   .products-grid .pcard{
     flex:0 0 calc((100% - 40px) / 3);  /* 3 карточки */
   }
