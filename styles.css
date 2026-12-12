@@ -479,44 +479,7 @@ textarea { min-height: 112px; }
 
 
 
-/* ---------- PRODUCTS: горизонтальный скролл ---------- */
-.products-grid{
-  display:flex;                 /* перебиваем grid, т.к. правило ниже по файлу */
-  flex-wrap:nowrap;
-  align-items:stretch;
-  gap:24px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  scroll-snap-type:x proximity;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-  padding:10px 2px 20px;        /* компенсация hover-подъёма и скроллбара */
-  scrollbar-width:thin;
-  scrollbar-color:var(--green) rgba(0,0,0,.06);
-}
-.products-grid::-webkit-scrollbar{height:8px}
-.products-grid::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:99px}
-.products-grid::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
-
-.products-grid .pcard{
-  flex:1 1 260px;               /* на десктопе растягиваются и влезают */
-  min-width:260px;              /* но не сжимаются — вместо этого скролл */
-  max-width:340px;
-  scroll-snap-align:start;      /* карточки «щёлкают» по краям */
-}
-
-/* на телефоне — одна карточка + «хвост» следующей, чтобы было видно, что листается */
-@media(max-width:600px){
-  .products-grid{gap:14px}
-  .products-grid .pcard{flex:0 0 82%;min-width:0;max-width:none}
-}
-
-/* подсказка «листайте» */
-.scroll-hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:-8px}
-@media(max-width:1024px){.scroll-hint{display:block}}
-
-/* ---------- PRODUCTS: 5 карточек в ряд ---------- */
-/* ---------- PRODUCTS: 5 карточек на странице ---------- */
+/* ---------- PRODUCTS: 5 карточек, full-bleed ---------- */
 .products-grid{
   display:flex;
   flex-wrap:nowrap;
@@ -530,37 +493,52 @@ textarea { min-height: 112px; }
   padding:10px 2px 20px;
   scrollbar-width:thin;
   scrollbar-color:var(--green) rgba(0,0,0,.06);
-  max-width:1600px;
-  margin:0 auto;
+  
+  /* растягиваем на всю ширину вьюпорта */
+  margin-left: calc(-1 * max(20px, (100vw - 1180px) / 2));
+  margin-right: calc(-1 * max(20px, (100vw - 1180px) / 2));
+  padding-left: max(20px, (100vw - 1180px) / 2);
+  padding-right: max(20px, (100vw - 1180px) / 2);
 }
 .products-grid::-webkit-scrollbar{height:8px}
 .products-grid::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:99px}
 .products-grid::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
 
 .products-grid .pcard{
-  flex:0 0 calc((100% - 64px) / 5);  /* 5 карточек минус 4 gap по 16px */
-  min-width:260px;
-  max-width:320px;
+  flex:1 1 0;              /* равномерно заполняют всю ширину */
+  min-width:220px;         /* не сжимаются меньше этого */
+  max-width:320px;         /* не растягиваются больше этого */
   scroll-snap-align:start;
 }
 
+/* если карточек больше 5 — включается скролл */
 @media(max-width:1400px){
   .products-grid .pcard{
-    flex:0 0 calc((100% - 48px) / 4);  /* 4 карточки */
-  }
-}
-
-@media(max-width:1100px){
-  .products-grid .pcard{
-    flex:0 0 calc((100% - 32px) / 3);  /* 3 карточки */
+    min-width:200px;
   }
 }
 
 @media(max-width:600px){
-  .products-grid{gap:14px;max-width:none;margin:0}
+  .products-grid{
+    margin:0;
+    padding:10px 0 20px;
+    gap:14px;
+  }
   .products-grid .pcard{
     flex:0 0 82%;
     min-width:0;
     max-width:none;
   }
+}
+
+/* подсказка «листайте» */
+.scroll-hint{
+  display:none;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:-8px;
+}
+@media(max-width:1024px){
+  .scroll-hint{display:block}
 }
