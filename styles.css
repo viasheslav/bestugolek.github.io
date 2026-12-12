@@ -516,16 +516,21 @@ textarea { min-height: 112px; }
 @media(max-width:1024px){.scroll-hint{display:block}}
 
 /* ---------- PRODUCTS: 5 карточек в ряд ---------- */
+/* ---------- PRODUCTS: 5 карточек на странице ---------- */
 .products-grid{
-  display:grid;
-  grid-template-columns:repeat(5, 1fr);
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:stretch;
   gap:16px;
   overflow-x:auto;
   overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
   padding:10px 2px 20px;
   scrollbar-width:thin;
   scrollbar-color:var(--green) rgba(0,0,0,.06);
-  max-width:1800px;
+  max-width:1600px;
   margin:0 auto;
 }
 .products-grid::-webkit-scrollbar{height:8px}
@@ -533,34 +538,29 @@ textarea { min-height: 112px; }
 .products-grid::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
 
 .products-grid .pcard{
-  min-width:0;  /* важно для grid — позволяет сжиматься */
+  flex:0 0 calc((100% - 64px) / 5);  /* 5 карточек минус 4 gap по 16px */
+  min-width:260px;
+  max-width:320px;
+  scroll-snap-align:start;
 }
 
 @media(max-width:1400px){
-  .products-grid{grid-template-columns:repeat(4, 1fr)}
+  .products-grid .pcard{
+    flex:0 0 calc((100% - 48px) / 4);  /* 4 карточки */
+  }
 }
 
 @media(max-width:1100px){
-  .products-grid{grid-template-columns:repeat(3, 1fr)}
-}
-
-@media(max-width:800px){
-  .products-grid{grid-template-columns:repeat(2, 1fr)}
+  .products-grid .pcard{
+    flex:0 0 calc((100% - 32px) / 3);  /* 3 карточки */
+  }
 }
 
 @media(max-width:600px){
-  .products-grid{
-    display:flex;
-    flex-wrap:nowrap;
-    gap:14px;
-    max-width:none;
-    margin:0;
-    overflow-x:auto;
-    scroll-snap-type:x proximity;
-  }
+  .products-grid{gap:14px;max-width:none;margin:0}
   .products-grid .pcard{
     flex:0 0 82%;
     min-width:0;
-    scroll-snap-align:start;
+    max-width:none;
   }
 }
