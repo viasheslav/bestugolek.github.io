@@ -476,3 +476,44 @@ textarea { min-height: 112px; }
   12% { opacity: 0.9; }
   100% { transform: translateY(-105vh) translateX(40px) scale(0.2); opacity: 0; }
 }
+
+
+
+/* ---------- PRODUCTS: горизонтальный скролл ---------- */
+.products-grid{
+  display:flex;                 /* перебиваем grid, т.к. правило ниже по файлу */
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:24px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  padding:10px 2px 20px;        /* компенсация hover-подъёма и скроллбара */
+  scrollbar-width:thin;
+  scrollbar-color:var(--green) rgba(0,0,0,.06);
+}
+.products-grid::-webkit-scrollbar{height:8px}
+.products-grid::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:99px}
+.products-grid::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
+
+.products-grid .pcard{
+  flex:1 1 260px;               /* на десктопе растягиваются и влезают */
+  min-width:260px;              /* но не сжимаются — вместо этого скролл */
+  max-width:340px;
+  scroll-snap-align:start;      /* карточки «щёлкают» по краям */
+}
+
+/* на телефоне — одна карточка + «хвост» следующей, чтобы было видно, что листается */
+@media(max-width:600px){
+  .products-grid{gap:14px}
+  .products-grid .pcard{flex:0 0 82%;min-width:0;max-width:none}
+}
+
+/* подсказка «листайте» */
+.scroll-hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:-8px}
+@media(max-width:1024px){.scroll-hint{display:block}}
+
+
+
