@@ -528,7 +528,7 @@ textarea { min-height: 112px; }
   padding:10px 2px 20px;
   scrollbar-width:thin;
   scrollbar-color:var(--green) rgba(0,0,0,.06);
-  max-width:1400px;
+  max-width:16600px;
   margin:0 auto;
 }
 .products-grid::-webkit-scrollbar{height:8px}
@@ -542,7 +542,7 @@ textarea { min-height: 112px; }
   scroll-snap-align:start;
 }
 
-@media(max-width:1400px){
+@media(max-width:1000px){
   .products-grid .pcard{
     flex:0 0 calc((100% - 60px) / 4);  /* 4 карточки на планшете */
   }
