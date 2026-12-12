@@ -515,21 +515,37 @@ textarea { min-height: 112px; }
 .scroll-hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:-8px}
 @media(max-width:1024px){.scroll-hint{display:block}}
 
-/* ---------- PRODUCTS: ряд до краёв экрана ---------- */
+/* ---------- PRODUCTS: умеренный скролл ---------- */
 .products-grid{
-  /* растягиваем скролл-область на всю ширину вьюпорта */
-  margin-left: calc(-1 * max(20px, (100vw - 1180px) / 2));
-  margin-right: calc(-1 * max(20px, (100vw - 1180px) / 2));
-  /* первая карточка стартует ровно под заголовком секции */
-  padding-left: max(20px, (100vw - 1180px) / 2);
-  padding-right: 0;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:24px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  padding:10px 2px 20px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--green) rgba(0,0,0,.06);
+  /* ограничиваем ширину */
+  max-width:1400px;
+  margin:0 auto;
 }
-/* отступ справа от последней карточки (в скролл-контейнерах padding-right игнорируется) */
-.products-grid::after{
-  content:"";
-  flex:0 0 max(20px, (100vw - 1180px) / 2);
-}
-/* страховка от лишней горизонтальной полосы прокрутки из-за 100vw */
-body{overflow-x:clip}
+.products-grid::-webkit-scrollbar{height:8px}
+.products-grid::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:99px}
+.products-grid::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
 
+.products-grid .pcard{
+  flex:1 1 280px;
+  min-width:280px;
+  max-width:340px;
+  scroll-snap-align:start;
+}
+
+@media(max-width:600px){
+  .products-grid{gap:14px;max-width:none;margin:0}
+  .products-grid .pcard{flex:0 0 82%;min-width:0;max-width:none}
+}
 
